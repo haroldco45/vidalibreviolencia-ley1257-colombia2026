@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vida Libre de Violencia — Ley 1257 · Vol. 9</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --rosa:     #9D174D;
+  --rosa-v:   #BE185D;
+  --rosa-s:   #FBCFE8;
+  --lila:     #7C3AED;
+  --lila-s:   #DDD6FE;
+  --verde:    #065F46;
+  --verde-v:  #059669;
+  --verde-s:  #A7F3D0;
+  --fondo:    #0A060C;
+  --fondo-m:  #110910;
+  --fondo-c:  #180C16;
+  --fondo-t:  #220F1E;
+  --text:     #E2D4E7;
+  --gris:     #8B7090;
+  --rojo:     #DC2626;
+  --azul:     #1E40AF;
+  --amarillo: #92400E;
+  --border:   rgba(157,23,77,.2);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--fondo);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== LINEA DE EMERGENCIA STICKY ===== */
+.emergency-bar {
+  background: var(--rojo);
+  padding: 8px 20px;
+  text-align: center;
+  font-size: 13px; font-weight: 700;
+  color: #fff; letter-spacing: .3px;
+  display: flex; justify-content: center; align-items: center;
+  gap: 12px; flex-wrap: wrap;
+}
+.emergency-bar a { color: #fff; text-decoration: underline; }
+.eb-num {
+  background: rgba(0,0,0,.3); border-radius: 5px;
+  padding: 3px 10px; font-size: 15px; font-weight: 800;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(155deg, #080407 0%, #120810 45%, #080C0A 100%);
+  position: relative; overflow: hidden;
+  border-bottom: 1px solid rgba(157,23,77,.25);
+}
+.hbg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 80% 30%, rgba(157,23,77,.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 80%, rgba(124,58,237,.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 110%, rgba(6,95,70,.08) 0%, transparent 50%);
+}
+.header-inner {
+  position: relative; z-index: 2;
+  max-width: 940px; margin: 0 auto;
+  padding: 30px 20px 24px;
+}
+.vol-tag {
+  font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--rosa-s); opacity: .7;
+  margin-bottom: 12px; display: block;
+}
+header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 6vw, 58px);
+  font-weight: 700; line-height: 1.0; color: #fff; margin-bottom: 8px;
+}
+header h1 em { font-style: italic; color: var(--rosa-s); }
+.header-desc { font-size: 13.5px; color: var(--gris); line-height: 1.65; max-width: 540px; margin-bottom: 16px; }
+.leyes-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.ley-chip {
+  border-radius: 8px; padding: 5px 12px; font-size: 11.5px; font-weight: 600;
+}
+.lc1 { background: rgba(157,23,77,.15); border: 1px solid rgba(157,23,77,.35); color: var(--rosa-s); }
+.lc2 { background: rgba(124,58,237,.12); border: 1px solid rgba(124,58,237,.3); color: var(--lila-s); }
+.lc3 { background: rgba(6,95,70,.12);   border: 1px solid rgba(6,95,70,.3);   color: var(--verde-s); }
+.reloj-row {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--gris);
+}
+.rdot { width: 7px; height: 7px; border-radius: 50%;
+  background: var(--verde-v); animation: blink 1.2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+/* ===== TABS ===== */
+.nav-wrap {
+  background: var(--fondo-m);
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  position: sticky; top: 0; z-index: 100;
+}
+nav {
+  max-width: 940px; margin: 0 auto;
+  display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 10px;
+}
+nav::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; background: none; border: none;
+  color: var(--gris); font-family: 'DM Sans', sans-serif;
+  font-size: 12.5px; font-weight: 600;
+  padding: 13px 15px; cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all .2s; white-space: nowrap;
+}
+.tab:hover { color: var(--rosa-s); }
+.tab.active { color: var(--rosa-s); border-bottom-color: var(--rosa-v); }
+
+/* ===== MAIN ===== */
+main { max-width: 940px; margin: 0 auto; padding: 24px 16px 70px; }
+
+/* ===== PANELS ===== */
+.panel { display: none; animation: rise .3s ease both; }
+.panel.active { display: block; }
+@keyframes rise { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--fondo-m);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 14px; padding: 20px 18px;
+  margin-bottom: 12px; transition: border-color .2s;
+}
+.card:hover { border-color: rgba(157,23,77,.25); }
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px; font-weight: 700; color: #fff;
+  margin-bottom: 10px; display: flex; align-items: center; gap: 10px;
+}
+.ibox { width: 36px; height: 36px; border-radius: 9px; background: rgba(157,23,77,.12); display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.card p, .card li { font-size: 13.5px; line-height: 1.7; color: var(--gris); margin-bottom: 5px; }
+.card ul { padding-left: 18px; }
+.card strong { color: var(--text); }
+
+/* HIGHLIGHTS */
+.hl { border-radius: 9px; padding: 12px 15px; margin: 10px 0; font-size: 13px; line-height: 1.65; }
+.hl-p  { background: rgba(157,23,77,.1);  border-left: 3px solid var(--rosa-v); color: #fff; }
+.hl-l  { background: rgba(124,58,237,.1); border-left: 3px solid var(--lila);   color: #fff; }
+.hl-v  { background: rgba(6,95,70,.1);    border-left: 3px solid var(--verde-v);color: #fff; }
+.hl-r  { background: rgba(220,38,38,.1);  border-left: 3px solid var(--rojo);   color: #fff; }
+.hl-am { background: rgba(146,64,14,.1);  border-left: 3px solid #D97706;       color: #fff; }
+
+/* GRID */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+@media(max-width:580px){ .grid2{grid-template-columns:1fr} .grid3{grid-template-columns:1fr 1fr} }
+@media(max-width:360px){ .grid3{grid-template-columns:1fr} }
+
+.stat-card {
+  background: var(--fondo-m); border: 1px solid rgba(255,255,255,.06);
+  border-radius: 12px; padding: 16px 14px; text-align: center;
+}
+.snum {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px; font-weight: 700; color: var(--rosa-s); line-height: 1; margin-bottom: 4px;
+}
+.slabel { font-size: 11.5px; color: var(--gris); font-weight: 400; line-height: 1.4; }
+
+/* VIOLENCIA TIPOS */
+.tipo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+@media(max-width:500px){ .tipo-grid{grid-template-columns:1fr} }
+.tipo-card {
+  background: var(--fondo-c); border: 1px solid rgba(255,255,255,.07);
+  border-radius: 12px; padding: 15px 14px; transition: border-color .2s;
+}
+.tipo-card:hover { border-color: rgba(157,23,77,.3); }
+.tipo-emoji { font-size: 22px; margin-bottom: 6px; display: block; }
+.tipo-title { font-size: 13.5px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.tipo-desc { font-size: 12px; color: var(--gris); line-height: 1.55; }
+.tipo-ejemplos { font-size: 11.5px; color: rgba(251,207,232,.5); margin-top: 5px; font-style: italic; }
+
+/* DERECHOS LISTA */
+.der-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.04);
+}
+.der-item:last-child { border-bottom: none; }
+.der-letra {
+  width: 28px; height: 28px; border-radius: 6px;
+  background: rgba(157,23,77,.15); color: var(--rosa-s);
+  font-weight: 800; font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.der-text { font-size: 13.5px; color: var(--gris); line-height: 1.6; flex: 1; }
+.der-text strong { color: var(--text); }
+
+/* MEDIDAS */
+.medida-card {
+  background: var(--fondo-c); border: 1px solid rgba(255,255,255,.07);
+  border-radius: 12px; padding: 14px 15px; margin-bottom: 10px;
+  transition: border-color .2s;
+}
+.medida-card:hover { border-color: rgba(157,23,77,.3); }
+.mc-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.mc-icon { font-size: 18px; }
+.mc-title { font-size: 14px; font-weight: 700; color: #fff; }
+.mc-desc { font-size: 12.5px; color: var(--gris); line-height: 1.6; }
+
+/* PASOS */
+.paso {
+  display: flex; gap: 14px;
+  background: var(--fondo-m); border: 1px solid rgba(255,255,255,.06);
+  border-radius: 12px; padding: 16px; margin-bottom: 10px;
+  transition: border-color .2s;
+}
+.paso:hover { border-color: rgba(157,23,77,.25); }
+.pnum {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--rosa-v); color: #fff;
+  font-weight: 800; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px;
+}
+.pcont h3 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.pcont p  { font-size: 13px; color: var(--gris); line-height: 1.55; }
+
+/* TABLA */
+.tabla { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+.tabla th {
+  background: rgba(157,23,77,.1); color: var(--rosa-s);
+  font-weight: 700; font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+  padding: 9px 13px; text-align: left; border-bottom: 1px solid rgba(157,23,77,.2);
+}
+.tabla td { padding: 9px 13px; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--gris); }
+.tabla tr:hover td { background: rgba(157,23,77,.03); }
+.tabla strong { color: var(--text); }
+
+/* LÍNEAS DE ATENCIÓN */
+.linea-card {
+  background: var(--fondo-c); border: 1px solid rgba(255,255,255,.07);
+  border-radius: 12px; padding: 16px; margin-bottom: 10px;
+  display: flex; gap: 14px; align-items: flex-start;
+  transition: border-color .2s;
+}
+.linea-card:hover { border-color: rgba(157,23,77,.3); }
+.linea-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 700; color: var(--rosa-s); line-height: 1;
+  min-width: 70px; text-align: center;
+}
+.linea-info h3 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+.linea-info p { font-size: 12.5px; color: var(--gris); line-height: 1.55; }
+
+/* ACCORDION */
+.acc { margin-bottom: 8px; }
+.acc-head {
+  width: 100%; background: var(--fondo-m);
+  border: 1px solid rgba(255,255,255,.07); border-radius: 9px;
+  color: #fff; font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px; font-weight: 600;
+  text-align: left; padding: 13px 16px; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: border-color .2s;
+}
+.acc-head:hover { border-color: rgba(157,23,77,.3); }
+.acc-head.open { border-color: var(--rosa-v); color: var(--rosa-s); }
+.arr { transition: transform .3s; font-size: 11px; color: var(--rosa-v); }
+.acc-head.open .arr { transform: rotate(180deg); }
+.acc-body {
+  display: none;
+  background: rgba(157,23,77,.04); border: 1px solid rgba(157,23,77,.15);
+  border-top: none; border-radius: 0 0 9px 9px;
+  padding: 14px 16px; font-size: 13px; color: var(--gris); line-height: 1.68;
+}
+.acc-body p { margin-bottom: 8px; }
+.acc-body ul { padding-left: 18px; }
+.acc-body li { margin-bottom: 4px; }
+.acc-body strong { color: var(--text); }
+
+/* DISCLAIMER */
+.disclaimer {
+  background: rgba(157,23,77,.06); border: 1px solid rgba(157,23,77,.15);
+  border-radius: 10px; padding: 12px 15px;
+  font-size: 12px; color: var(--gris); line-height: 1.6; margin-top: 18px;
+}
+.disclaimer strong { color: var(--rosa-s); }
+
+/* FOOTER */
+footer {
+  text-align: center; padding: 20px 16px 30px;
+  font-size: 11px; color: #2A1020;
+  border-top: 1px solid rgba(255,255,255,.04);
+  max-width: 940px; margin: 0 auto;
+}
+footer span { color: var(--rosa-v); }
+</style>
+</head>
+<body>
+
+<!-- BARRA EMERGENCIA -->
+<div class="emergency-bar">
+  🚨 <strong>¿Estás en peligro?</strong> Llama ahora:
+  <span class="eb-num">155</span> Línea Mujer
+  <span class="eb-num">123</span> Emergencias
+  <span class="eb-num">018000 112137</span> Fiscalía
+</div>
+
+<header>
+  <div class="hbg"></div>
+  <div class="header-inner">
+    <span class="vol-tag">📚 Biblioteca Legal Colombia · Vol. 9</span>
+    <h1>Vida Libre<br>de <em>Violencia</em></h1>
+    <p class="header-desc">Guía basada en la <strong style="color:#fff">Ley 1257 de 2008</strong> y la <strong style="color:#fff">Ley 1761 de 2015</strong> (Ley Rosa Elvira Cely). Tus derechos, las medidas de protección y cómo acceder a ellas.</p>
+    <div class="leyes-chips">
+      <span class="ley-chip lc1">💜 Ley 1257/2008 — Vida libre de violencia</span>
+      <span class="ley-chip lc2">⚖️ Ley 1761/2015 — Feminicidio</span>
+      <span class="ley-chip lc3">🛡️ Ley 294/1996 — Violencia intrafamiliar</span>
+    </div>
+    <div class="reloj-row">
+      <div class="rdot"></div>
+      <span id="reloj-txt">Cargando…</span>
+    </div>
+  </div>
+</header>
+
+<!-- TABS -->
+<div class="nav-wrap">
+  <nav>
+    <button class="tab active" onclick="showTab('inicio',this)">💜 Inicio</button>
+    <button class="tab" onclick="showTab('tipos',this)">📋 Tipos de violencia</button>
+    <button class="tab" onclick="showTab('derechos',this)">🛡️ Tus derechos</button>
+    <button class="tab" onclick="showTab('medidas',this)">⚖️ Medidas de protección</button>
+    <button class="tab" onclick="showTab('ruta',this)">📍 Ruta de atención</button>
+    <button class="tab" onclick="showTab('lineas',this)">📞 Líneas de ayuda</button>
+    <button class="tab" onclick="showTab('faq',this)">❓ Preguntas</button>
+  </nav>
+</div>
+
+<main>
+
+  <!-- ======= INICIO ======= -->
+  <div class="panel active" id="panel-inicio">
+
+    <div class="hl hl-r" style="margin-bottom:16px;">
+      🚨 <strong>Si tu vida o integridad está en peligro ahora mismo, no leas esta app. Llama al 123 o al 155 inmediatamente.</strong>
+    </div>
+
+    <div class="grid3">
+      <div class="stat-card"><div class="snum">4</div><div class="slabel">Tipos de violencia reconocidos por la Ley 1257</div></div>
+      <div class="stat-card"><div class="snum">20</div><div class="slabel">A 41 años de prisión por feminicidio (Ley 1761)</div></div>
+      <div class="stat-card"><div class="snum">$0</div><div class="slabel">Costo de la atención jurídica y médica para víctimas</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">💜</div>¿Qué es la Ley 1257 de 2008?</div>
+      <p>Es la ley más importante de Colombia en materia de protección a las mujeres. Su objeto es garantizar a <strong>todas las mujeres</strong> una vida libre de violencia, tanto en el ámbito público como privado, y el acceso a los mecanismos de protección y atención.</p>
+      <div class="hl hl-p">
+        <strong>Definición de violencia contra la mujer (Art. 2):</strong> "Cualquier acción u omisión que le cause muerte, daño o sufrimiento físico, sexual, psicológico, económico o patrimonial por su condición de mujer, así como las amenazas de tales actos, la coacción o la privación arbitraria de la libertad, ya sea en el ámbito público o privado."
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">⚖️</div>Ley 1761 de 2015 — Ley Rosa Elvira Cely</div>
+      <p>Tipificó el <strong>feminicidio como delito autónomo</strong> en Colombia. Reconoce que la muerte de una mujer por su condición de género no es un homicidio ordinario, sino la expresión más extrema de la violencia de género.</p>
+      <div class="grid2" style="margin-top:10px;">
+        <div class="hl hl-r"><strong>Pena base:</strong> 250 a 500 meses de prisión (20 a 41 años).</div>
+        <div class="hl hl-r"><strong>Pena agravada:</strong> 500 a 600 meses (41 a 50 años) en circunstancias graves.</div>
+      </div>
+      <p style="margin-top:8px;">Esta ley lleva el nombre de <strong>Rosa Elvira Cely</strong>, una mujer asesinada en 2012 en Bogotá, cuyo caso impulsó la creación del tipo penal de feminicidio en Colombia.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">📊</div>Datos de violencia en Colombia 2025–2026</div>
+      <ul>
+        <li>En Bogotá, entre 2016 y 2025 se reportaron <strong>342 feminicidios y 662 intentos</strong> (Fiscalía).</li>
+        <li>El <strong>72% de los feminicidios</strong> son cometidos por parejas o exparejas íntimas.</li>
+        <li>El <strong>74% de las víctimas</strong> de feminicidio en 2023–2024 no tenían medidas de protección.</li>
+        <li>El <strong>40% había acudido previamente</strong> a una comisaría por conflictos familiares.</li>
+        <li>En el <strong>49% de los casos</strong> hubo un contexto de violencias previas y reiteradas.</li>
+      </ul>
+      <div class="hl hl-am">
+        ⚠️ Los datos muestran que muchos feminicidios son predecibles y prevenibles. Si hay violencia previa, amenazas o control, activar la ruta de protección puede salvar una vida.
+      </div>
+    </div>
+
+  </div><!-- /inicio -->
+
+  <!-- ======= TIPOS DE VIOLENCIA ======= -->
+  <div class="panel" id="panel-tipos">
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">📋</div>Tipos de violencia reconocidos (Art. 3, Ley 1257)</div>
+      <p style="margin-bottom:14px;">La ley reconoce que la violencia tiene múltiples formas. Todas son ilegales y merecen protección:</p>
+    </div>
+
+    <div class="tipo-grid">
+      <div class="tipo-card">
+        <span class="tipo-emoji">👊</span>
+        <div class="tipo-title">Violencia Física</div>
+        <div class="tipo-desc">Acción que amenaza o daña la integridad corporal de la mujer.</div>
+        <div class="tipo-ejemplos">Golpes, empujones, quemaduras, lesiones con objetos, ataques con ácido.</div>
+      </div>
+      <div class="tipo-card">
+        <span class="tipo-emoji">🧠</span>
+        <div class="tipo-title">Violencia Psicológica</div>
+        <div class="tipo-desc">Acción u omisión que causa daño emocional, miedo, o disminuye la autoestima.</div>
+        <div class="tipo-ejemplos">Insultos, humillaciones, amenazas, control, celos patológicos, aislamiento, gaslighting.</div>
+      </div>
+      <div class="tipo-card">
+        <span class="tipo-emoji">🔒</span>
+        <div class="tipo-title">Violencia Sexual</div>
+        <div class="tipo-desc">Cualquier acto sexual sin consentimiento, incluyendo dentro de la relación de pareja.</div>
+        <div class="tipo-ejemplos">Violación, acoso sexual, explotación sexual, actos sexuales forzados en el matrimonio.</div>
+      </div>
+      <div class="tipo-card">
+        <span class="tipo-emoji">💸</span>
+        <div class="tipo-title">Violencia Económica y Patrimonial</div>
+        <div class="tipo-desc">Pérdida, transformación o control de bienes o recursos que cause menoscabo económico.</div>
+        <div class="tipo-ejemplos">Robo de dinero, control del salario, impedir trabajar, destrucción de bienes, deudas forzadas.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">⚠️</div>¿Solo cuenta la violencia física?</div>
+      <p><strong>No.</strong> Este es uno de los mitos más peligrosos. La ley reconoce explícitamente que la violencia psicológica y económica son tan graves como la física. De hecho, en la mayoría de los casos de feminicidio, existió un patrón previo de violencia psicológica y de control.</p>
+      <div class="hl hl-p">
+        💜 No necesitas tener moretones ni heridas visibles para tener derecho a medidas de protección. Si te controlan, amenazan, humillan o aislan de forma reiterada, eso es violencia y la ley te protege.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">🔴</div>Señales de alerta — ciclo de violencia</div>
+      <ul>
+        <li>Controla con quién hablas, a dónde vas y qué haces.</li>
+        <li>Te revisa el celular, redes sociales o correos sin permiso.</li>
+        <li>Te insulta, humilla o critica constantemente en privado o en público.</li>
+        <li>Te amenaza a ti, a tus hijos o a tu familia.</li>
+        <li>Te aísla de amigos y familiares.</li>
+        <li>Controla tu dinero o te impide trabajar.</li>
+        <li>Después de agredirte, pide perdón y promete cambiar (fase de luna de miel).</li>
+        <li>Amenaza con quitarte los hijos si lo denuncias.</li>
+        <li>Dice que sin él no eres nada o que nadie más te querrá.</li>
+      </ul>
+      <div class="hl hl-r">🚨 Si reconoces 3 o más señales, estás en una relación de violencia. Busca ayuda. No estás sola.</div>
+    </div>
+
+  </div><!-- /tipos -->
+
+  <!-- ======= DERECHOS ======= -->
+  <div class="panel" id="panel-derechos">
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">🛡️</div>Tus derechos como víctima (Art. 8, Ley 1257)</div>
+      <p style="margin-bottom:14px;">Toda mujer víctima de violencia tiene los siguientes derechos garantizados por ley:</p>
+
+      <div class="der-item"><div class="der-letra">A</div><div class="der-text"><strong>Atención integral y gratuita:</strong> Atención médica, psicológica, jurídica y social gratuita desde el primer momento en que pones la denuncia o acudes a una entidad.</div></div>
+      <div class="der-item"><div class="der-letra">B</div><div class="der-text"><strong>Orientación y asistencia jurídica:</strong> Asesoría legal gratuita e inmediata. El agresor puede ser obligado por el juez a pagar estos costos.</div></div>
+      <div class="der-item"><div class="der-letra">C</div><div class="der-text"><strong>Información completa:</strong> Derecho a conocer la verdad sobre los hechos, el estado del proceso y las medidas que te protegen.</div></div>
+      <div class="der-item"><div class="der-letra">D</div><div class="der-text"><strong>No revictimización:</strong> Nadie puede preguntarte sobre tu vida sexual, forma de vestir, comportamiento o "actitudes provocadoras". Esto está prohibido expresamente.</div></div>
+      <div class="der-item"><div class="der-letra">E</div><div class="der-text"><strong>Reserva de identidad:</strong> En la atención médica, legal y social tu identidad puede protegerse con reserva.</div></div>
+      <div class="der-item"><div class="der-letra">F</div><div class="der-text"><strong>Estabilización:</strong> Acceso a programas de vivienda, empleo y atención que permitan restablecer tu proyecto de vida.</div></div>
+      <div class="der-item"><div class="der-letra">G</div><div class="der-text"><strong>Medidas de protección inmediata:</strong> El juez, comisario de familia o fiscal puede imponer medidas como prohibir al agresor acercarse a ti, ordenar su salida del hogar y darte custodia de los hijos.</div></div>
+      <div class="der-item"><div class="der-letra">H</div><div class="der-text"><strong>Reparación integral:</strong> Derecho a ser reparada por los daños sufridos: físicos, psicológicos, económicos y patrimoniales.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">💼</div>Derechos laborales especiales (Art. 23)</div>
+      <div class="hl hl-l">
+        <strong>Si eres víctima de violencia comprobada y tienes empleo:</strong><br>
+        Tu empleador tiene derecho a deducir el <strong>200% de tu salario</strong> de su declaración de renta durante hasta <strong>3 años</strong> si te mantiene vinculada. Esto incentiva que las empresas apoyen a sus empleadas víctimas de violencia.
+      </div>
+      <ul style="margin-top:10px;">
+        <li>Tienes derecho a que no te despidan por las consecuencias de la violencia (ausentismo por lesiones, procesos judiciales, etc.).</li>
+        <li>Puedes solicitar traslado de puesto de trabajo si el agresor trabaja en el mismo lugar.</li>
+        <li>Las incapacidades médicas derivadas de la violencia deben ser reconocidas por la EPS.</li>
+      </ul>
+    </div>
+
+  </div><!-- /derechos -->
+
+  <!-- ======= MEDIDAS DE PROTECCIÓN ======= -->
+  <div class="panel" id="panel-medidas">
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">⚖️</div>Medidas de protección disponibles</div>
+      <p style="margin-bottom:14px;">Las autoridades pueden ordenar estas medidas de forma inmediata para proteger a la víctima:</p>
+    </div>
+
+    <div class="medida-card">
+      <div class="mc-head"><span class="mc-icon">🚷</span><div class="mc-title">Prohibición de acercarse a la víctima</div></div>
+      <div class="mc-desc">El agresor no puede acercarse a la víctima, a sus hijos o a integrantes de su familia. Se puede incluir una distancia mínima. Esta medida puede continuar durante el tiempo de la pena y hasta <strong>12 meses más</strong>.</div>
+    </div>
+
+    <div class="medida-card">
+      <div class="mc-head"><span class="mc-icon">📵</span><div class="mc-title">Prohibición de comunicarse con la víctima</div></div>
+      <div class="mc-desc">El agresor no puede llamar, enviar mensajes, correos o contactar a la víctima por ningún medio, incluyendo redes sociales. Aplicable también a familia de la víctima.</div>
+    </div>
+
+    <div class="medida-card">
+      <div class="mc-head"><span class="mc-icon">🏠</span><div class="mc-title">Salida del agresor del hogar</div></div>
+      <div class="mc-desc">Si el agresor vive con la víctima, el juez o comisario puede ordenar que salga del hogar inmediatamente, incluso si es el dueño o arrendatario del inmueble.</div>
+    </div>
+
+    <div class="medida-card">
+      <div class="mc-head"><span class="mc-icon">👶</span><div class="mc-title">Custodia de hijos e hijas</div></div>
+      <div class="mc-desc">Se puede otorgar la custodia provisional de los hijos a la víctima y regular las visitas del agresor con condiciones estrictas de seguridad.</div>
+    </div>
+
+    <div class="medida-card">
+      <div class="mc-head"><span class="mc-icon">🔫</span><div class="mc-title">Suspensión del porte de armas</div></div>
+      <div class="mc-desc">Si el agresor tiene armas de fuego, la autoridad puede ordenar su retiro inmediato. Esta medida es especialmente importante ante amenazas de muerte.</div>
+    </div>
+
+    <div class="medida-card">
+      <div class="mc-head"><span class="mc-icon">🚔</span><div class="mc-title">Acompañamiento policial</div></div>
+      <div class="mc-desc">La Policía puede acompañar a la víctima a recoger sus pertenencias del hogar o a regresar a su domicilio de forma segura.</div>
+    </div>
+
+    <div class="medida-card">
+      <div class="mc-head"><span class="mc-icon">🏦</span><div class="mc-title">Protección de bienes patrimoniales</div></div>
+      <div class="mc-desc">Se puede prohibir al agresor vender, hipotecar o afectar los bienes de la sociedad conyugal mientras dure el proceso. También devolución de documentos y objetos personales de la víctima.</div>
+    </div>
+
+    <div class="medida-card">
+      <div class="mc-head"><span class="mc-icon">🏡</span><div class="mc-title">Refugio y alojamiento</div></div>
+      <div class="mc-desc">Si la víctima no puede permanecer en su hogar de forma segura, el Estado debe garantizar alojamiento temporal (Casas Refugio) con alimentación incluida para ella y sus hijos.</div>
+    </div>
+
+    <div class="hl hl-v" style="margin-top:12px;">
+      ✅ <strong>¿Quién puede ordenar estas medidas?</strong> El Comisario de Familia, el Juez Civil Municipal, el Juez de Familia, el Fiscal, o la Policía en casos de flagrancia. No necesitas abogado para solicitarlas.
+    </div>
+
+  </div><!-- /medidas -->
+
+  <!-- ======= RUTA DE ATENCIÓN ======= -->
+  <div class="panel" id="panel-ruta">
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">📍</div>Ruta de atención paso a paso</div>
+      <p style="margin-bottom:14px;">Si eres víctima de violencia o conoces a alguien que lo es, sigue esta ruta:</p>
+    </div>
+
+    <div class="paso">
+      <div class="pnum">1</div>
+      <div class="pcont">
+        <h3>🚨 Situación de peligro inmediato → Llama al 123</h3>
+        <p>Si hay peligro ahora mismo, llama al <strong>123</strong> (emergencias). La Policía debe acudir de inmediato. También puedes llamar al <strong>155</strong> (Línea Mujer Nacional). No esperes a que ocurra lo peor.</p>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="pnum">2</div>
+      <div class="pcont">
+        <h3>Atención médica — Hospital o Clínica</h3>
+        <p>Si hay lesiones físicas o agresión sexual, acude de inmediato a un hospital o clínica. La atención es <strong>gratuita y obligatoria</strong>. El personal médico debe documentar las lesiones y realizar las pruebas forenses necesarias. No te bañes ni cambies de ropa antes si hubo agresión sexual.</p>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="pnum">3</div>
+      <div class="pcont">
+        <h3>Comisaría de Familia — Medidas de protección</h3>
+        <p>Acude a la <strong>Comisaría de Familia</strong> de tu municipio. Puedes pedir medidas de protección inmediatas sin necesidad de abogado ni dinero. Lleva cualquier evidencia que tengas (fotos, capturas de pantalla, testigos). La Comisaría puede actuar el mismo día.</p>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="pnum">4</div>
+      <div class="pcont">
+        <h3>Denuncia penal — Fiscalía o URI</h3>
+        <p>Presenta la denuncia penal ante la <strong>Fiscalía General de la Nación</strong> o la <strong>URI (Unidad de Reacción Inmediata)</strong> más cercana. Funciona 24/7. Puedes denunciar violencia física, psicológica, sexual o económica. La denuncia es gratuita.</p>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="pnum">5</div>
+      <div class="pcont">
+        <h3>Medicina Legal — Valoración de lesiones</h3>
+        <p>Si hay lesiones físicas, acude al <strong>Instituto Nacional de Medicina Legal</strong> para que documenten oficialmente las lesiones. Este dictamen es prueba clave en el proceso penal. El servicio es gratuito para víctimas.</p>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="pnum">6</div>
+      <div class="pcont">
+        <h3>Atención psicosocial — ICBF, Secretaría de la Mujer</h3>
+        <p>Accede a atención psicológica gratuita a través del <strong>ICBF</strong>, la <strong>Secretaría de la Mujer</strong> de tu municipio, o las Casas de Igualdad de Oportunidades. Esta atención también aplica para tus hijos e hijas.</p>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="pnum">7</div>
+      <div class="pcont">
+        <h3>Casa Refugio — Si necesitas salir de tu hogar</h3>
+        <p>Si no puedes regresar a tu casa de forma segura, solicita acceso a una <strong>Casa Refugio</strong>. Son espacios seguros, confidenciales, con alojamiento y alimentación gratuitos para mujeres en riesgo de feminicidio y sus hijos.</p>
+      </div>
+    </div>
+
+    <div class="hl hl-p" style="margin-top:8px;">
+      💜 <strong>Recuerda:</strong> Puedes iniciar la ruta en cualquier punto según tu situación. No tienes que seguir el orden exacto. Cada entidad está obligada a orientarte y remitirte a la siguiente. Tienes derecho a atención integral desde el primer contacto.
+    </div>
+
+  </div><!-- /ruta -->
+
+  <!-- ======= LÍNEAS DE AYUDA ======= -->
+  <div class="panel" id="panel-lineas">
+
+    <div class="card">
+      <div class="card-title"><div class="ibox">📞</div>Líneas de atención y ayuda</div>
+      <p style="margin-bottom:14px;">Todas son <strong>gratuitas</strong> desde cualquier operador celular o fijo en Colombia:</p>
+    </div>
+
+    <div class="linea-card">
+      <div class="linea-num">155</div>
+      <div class="linea-info">
+        <h3>Línea Mujer Nacional — 24/7</h3>
+        <p>Orientación, asesoría jurídica y activación de rutas de atención para mujeres víctimas de violencia. Gratuita, confidencial. Disponible todos los días las 24 horas.</p>
+      </div>
+    </div>
+
+    <div class="linea-card">
+      <div class="linea-num">123</div>
+      <div class="linea-info">
+        <h3>Línea de Emergencias — 24/7</h3>
+        <p>Para situaciones de peligro inmediato. Activa la respuesta policial de inmediato. En riesgo de vida llama primero aquí.</p>
+      </div>
+    </div>
+
+    <div class="linea-card">
+      <div class="linea-num">018000<br style="line-height:.5">112137</div>
+      <div class="linea-info">
+        <h3>Fiscalía General — Denuncia</h3>
+        <p>Para interponer denuncias penales o consultar el estado de un proceso. Gratuita desde teléfono fijo.</p>
+      </div>
+    </div>
+
+    <div class="linea-card">
+      <div class="linea-num">141</div>
+      <div class="linea-info">
+        <h3>ICBF — Familia y Niñez</h3>
+        <p>Cuando hay niños y niñas involucrados en situaciones de violencia. Atención especializada en protección familiar.</p>
+      </div>
+    </div>
+
+    <div class="linea-card">
+      <div class="linea-num">018000<br style="line-height:.5">910010</div>
+      <div class="linea-info">
+        <h3>Defensoría del Pueblo — Asesoría jurídica</h3>
+        <p>Asesoría jurídica gratuita y representación en casos de vulneración de derechos. Oficinas en todas las capitales.</p>
+      </div>
+    </div>
+
+    <div class="linea-card">
+      <div class="linea-num">106</div>
+      <div class="linea-info">
+        <h3>Línea de Salud Mental</h3>
+        <p>Apoyo psicológico y atención en crisis emocionales. Confidencial y gratuita las 24 horas.</p>
+      </div>
+    </div>
+
+    <div class="hl hl-v" style="margin-top:8px;">
+      📍 <strong>Otras entidades clave:</strong> Comisaría de Familia de tu municipio · Centro de Atención a Víctimas (CAV) de la Fiscalía · Instituto de Medicina Legal · Secretaría de la Mujer de tu departamento o municipio · Casa de Justicia más cercana.
+    </div>
+
+    <div class="disclaimer">
+      <strong>💜 Nota:</strong> Si conoces a una mujer en situación de violencia, puedes acompañarla a estas entidades o llamar en su nombre. La denuncia puede hacerla un tercero cuando la víctima no puede hacerlo directamente.
+    </div>
+
+  </div><!-- /lineas -->
+
+  <!-- ======= FAQ ======= -->
+  <div class="panel" id="panel-faq">
+
+    <div class="card"><div class="card-title"><div class="ibox">❓</div>Preguntas frecuentes</div></div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">¿Puedo retirar la denuncia que puse? <span class="arr">▼</span></button>
+      <div class="acc-body">
+        <p>Depende del tipo de violencia. En casos de <strong>violencia intrafamiliar</strong>, la víctima puede pedir la conciliación o no continuar con la querella en algunos casos. Sin embargo, los delitos más graves como el feminicidio, la violencia sexual y las lesiones graves son de <strong>acción pública</strong> — la Fiscalía puede continuar el proceso aunque la víctima lo retire.</p>
+        <p><strong>Importante:</strong> Muchas mujeres retiran la denuncia por miedo, presión del agresor o dependencia económica. Si esto ocurre, el agresor suele escalar la violencia. Antes de retirar una denuncia, habla con un abogado o con la línea 155.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">¿Qué pasa si no tengo pruebas de la violencia psicológica? <span class="arr">▼</span></button>
+      <div class="acc-body">
+        <p>La violencia psicológica puede probarse con:</p>
+        <ul>
+          <li>Mensajes de texto, WhatsApp o correos con insultos, amenazas o control.</li>
+          <li>Capturas de pantalla de redes sociales.</li>
+          <li>Grabaciones de audio o video (siempre que seas parte de la conversación).</li>
+          <li>Testimonios de testigos que hayan presenciado o escuchado episodios.</li>
+          <li>Valoración psicológica de Medicina Legal que documente el daño emocional.</li>
+          <li>Historial de llamadas o rastreos de ubicación si el agresor te monitoreaba.</li>
+        </ul>
+        <p>La ausencia de pruebas físicas no impide activar medidas de protección. El comisario puede actuar con base en tu declaración.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">¿Puedo poner tutela si las autoridades no me protegen? <span class="arr">▼</span></button>
+      <div class="acc-body">
+        <p><strong>Sí.</strong> La Corte Constitucional ha reiterado (Sentencia T-027 de 2025, entre otras) que la tutela es procedente cuando hay riesgo de feminicidio o cuando las autoridades omiten implementar medidas de protección.</p>
+        <p>Si la Fiscalía, la Comisaría u otra entidad no actúa frente a tu caso, puedes interponer tutela por vulneración de tu derecho a la vida, integridad y seguridad. No necesitas abogado para hacerlo. Acude a cualquier juzgado o a la Defensoría del Pueblo.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">¿El agresor puede saber dónde estoy después de que salgo de casa? <span class="arr">▼</span></button>
+      <div class="acc-body">
+        <p>La ley protege tu paradero. Las entidades que te atienden deben guardar <strong>reserva de tu ubicación</strong>, especialmente si estás en una Casa Refugio. Ningún funcionario puede revelar tu dirección al agresor.</p>
+        <p>Si crees que el agresor está monitoreando tu celular, considera: usar otro número, desactivar la ubicación compartida, revisar aplicaciones de rastreo instaladas sin tu consentimiento, y cambiar contraseñas de cuentas. La Fiscalía puede asesorarte sobre esto.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">¿La violencia por parte de una expareja también la cubre la ley? <span class="arr">▼</span></button>
+      <div class="acc-body">
+        <p><strong>Sí.</strong> La Ley 1257 protege a las mujeres de la violencia ejercida por parejas, exparejas, familiares o cualquier persona. No importa si ya terminaron la relación: si hay violencia, amenazas o acoso, tienes derecho a medidas de protección.</p>
+        <p>De hecho, los datos muestran que el período de separación es uno de los momentos de mayor riesgo para la mujer. Muchos feminicidios ocurren cuando la mujer intenta terminar la relación o ya la terminó. Es crucial activar la ruta de protección en ese momento.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">¿Qué puedo hacer si soy testigo de violencia contra una vecina? <span class="arr">▼</span></button>
+      <div class="acc-body">
+        <p>Tienes varias opciones:</p>
+        <ul>
+          <li><strong>Llama al 123</strong> si hay riesgo inmediato o escuchas agresión en el momento.</li>
+          <li>Puedes hacer la denuncia en nombre de la víctima ante la Comisaría de Familia o la Fiscalía — no tienes que ser la afectada para denunciar.</li>
+          <li>Habla con la mujer en privado y en un momento seguro, ofrécele información sobre la línea 155 y las rutas de atención.</li>
+          <li>No te pongas en peligro directo. Si la situación es de riesgo inmediato, llama a la Policía antes de intervenir.</li>
+        </ul>
+        <p>El silencio puede costar una vida. Toda denuncia cuenta.</p>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>💜 Aviso:</strong> Esta app tiene propósito informativo. Se basa en Ley 1257/2008, Ley 1761/2015, Ley 294/1996 y jurisprudencia de la Corte Constitucional vigente a abril de 2026. Para atención inmediata llama al 155 o 123. Para asesoría jurídica gratuita acude a la Defensoría del Pueblo.
+    </div>
+
+  </div><!-- /faq -->
+
+</main>
+
+<footer>
+  Desarrollada por <span>Vibras Positivas HM</span> — Derechos de Autor Reservados
+</footer>
+
+<script>
+// RELOJ COLOMBIA
+function updateClock() {
+  const col = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Bogota' }));
+  const dias  = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  document.getElementById('reloj-txt').textContent =
+    `🇨🇴 ${dias[col.getDay()]} ${col.getDate()} ${meses[col.getMonth()]} ${col.getFullYear()} — ` +
+    `${String(col.getHours()).padStart(2,'0')}:${String(col.getMinutes()).padStart(2,'0')}:${String(col.getSeconds()).padStart(2,'0')}`;
+}
+updateClock(); setInterval(updateClock, 1000);
+
+// TABS
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ACCORDION
+function toggleAcc(btn) {
+  const body = btn.nextElementSibling;
+  const isOpen = btn.classList.contains('open');
+  document.querySelectorAll('.acc-head').forEach(b => {
+    b.classList.remove('open');
+    b.nextElementSibling.style.display = 'none';
+  });
+  if (!isOpen) { btn.classList.add('open'); body.style.display = 'block'; }
+}
+</script>
+</body>
+</html>
